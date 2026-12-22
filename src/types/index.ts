@@ -114,12 +114,18 @@ export interface Conversation {
   id: string;
   organization_id: string;
   lead_id: string;
-  channel: 'WhatsApp (Simulado)' | 'Portal Imobiliário' | 'Site Veyra' | 'Instagram';
+  channel: 'WhatsApp (Simulado)' | 'WhatsApp' | 'Portal Imobiliário' | 'Site Veyra' | 'Instagram' | 'Gmail';
   unread_count: number;
   status: 'aberta' | 'aguardando_cliente' | 'aguardando_corretor' | 'encerrada';
   auto_mode: boolean;
   last_message_at: string;
   last_message_preview: string;
+  is_real_channel?: boolean;
+  external_thread_id?: string;
+  external_sender_email?: string;
+  external_subject?: string;
+  external_message_id_header?: string;
+  external_recipient_id?: string;
 }
 
 export interface Message {
@@ -219,6 +225,7 @@ export interface VeyraDatabase {
 export type AppPage =
   | 'dashboard'
   | 'inbox'
+  | 'channels'
   | 'clients'
   | 'funnel'
   | 'properties'

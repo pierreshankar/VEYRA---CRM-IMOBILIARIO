@@ -4,13 +4,17 @@
  */
 
 import { useState } from 'react';
+import { Loader2 } from 'lucide-react';
 import { AppointmentModal } from './components/AppointmentModal';
+import { BrandMark } from './components/BrandMark';
 import { Layout } from './components/Layout';
 import { LeadModal } from './components/LeadModal';
 import { PropertyModal } from './components/PropertyModal';
+import { SignedOutScreen } from './components/SignedOutScreen';
 import { ToastContainer } from './components/ToastContainer';
 import { useVeyraStore, VeyraProvider } from './hooks/useVeyraStore';
 import { AgendaPage } from './pages/AgendaPage';
+import { ChannelsPage } from './pages/ChannelsPage';
 import { ClientsPage } from './pages/ClientsPage';
 import { DashboardPage } from './pages/DashboardPage';
 import { FollowUpsPage } from './pages/FollowUpsPage';
@@ -22,7 +26,14 @@ import { SmartMatchPage } from './pages/SmartMatchPage';
 import type { Appointment, Lead, Property } from './types';
 
 function VeyraWorkspace() {
-  const { activePage } = useVeyraStore();
+  const {
+    activePage,
+    isCheckingAuth,
+    needsAuth,
+    isSigningIn,
+    authNotice,
+    handleGoogleSignIn,
+  } = useVeyraStore();
 
   const [leadModalOpen, setLeadModalOpen] = useState(false);
   const [editingLead, setEditingLead] = useState<Lead | null>(null);
@@ -69,10 +80,36 @@ function VeyraWorkspace() {
     setAptModalOpen(true);
   };
 
+  if (isCheckingAuth) {
+    return (
+      <div className="min-h-screen w-full bg-[#F5F7FA] flex flex-col items-center justify-center gap-4 p-6">
+        <BrandMark variant="dark" />
+        <div className="flex items-center gap-2 text-sm text-[#475569]">
+          <Loader2 className="w-4 h-4 animate-spin text-[#147D8C]" />
+          Verificando sessão...
+        </div>
+      </div>
+    );
+  }
+
+  if (needsAuth) {
+    return (
+      <>
+        <SignedOutScreen
+          onSignIn={handleGoogleSignIn}
+          isSigningIn={isSigningIn}
+          notice={authNotice}
+        />
+        <ToastContainer />
+      </>
+    );
+  }
+
   return (
     <>
       <Layout onQuickNewLead={openNewLead}>
         {activePage === 'dashboard' && <DashboardPage />}
+        {activePage === 'channels' && <ChannelsPage />}
         {activePage === 'inbox' && <InboxPage />}
         {activePage === 'clients' && (
           <ClientsPage onOpenNewLead={openNewLead} onEditLead={openEditLead} />

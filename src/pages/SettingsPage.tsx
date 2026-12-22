@@ -1,11 +1,11 @@
 import { useState, type FormEvent } from 'react';
-import { Database, RotateCcw, Save, ShieldCheck, Smartphone } from 'lucide-react';
+import { Database, Plug, RotateCcw, Save, ShieldCheck } from 'lucide-react';
 import { useVeyraStore } from '../hooks/useVeyraStore';
 import { SUPABASE_TABLES_BLUEPRINT } from '../repositories/veyraRepository';
 import type { AiOperatingMode, ToneOfVoice } from '../types';
 
 export function SettingsPage() {
-  const { db, updateSettings, resetDemoData } = useVeyraStore();
+  const { db, updateSettings, resetDemoData, setActivePage, googleUser } = useVeyraStore();
   const [organizationName, setOrganizationName] = useState(db.settings.organization_name);
   const [creci, setCreci] = useState(db.settings.creci);
   const [city, setCity] = useState(db.settings.city);
@@ -231,24 +231,31 @@ export function SettingsPage() {
         </section>
       </form>
 
-      {/* WhatsApp future integration (explicitly disconnected) */}
+      {/* Multi-channel integrations hub link */}
       <section className="rounded-xl border border-[#E2E8F0] bg-white p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div className="flex items-start gap-3">
-          <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-[#F5F7FA] text-[#475569]">
-            <Smartphone className="w-5 h-5" />
+          <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-[#147D8C]/10 text-[#147D8C]">
+            <Plug className="w-5 h-5" />
           </div>
           <div>
             <h2 className="text-sm font-bold text-[#101828]">
-              WhatsApp Business API — Integração futura
+              Integrações multicanal (Gmail, Instagram e WhatsApp)
             </h2>
             <p className="text-xs text-[#475569] mt-1 leading-relaxed">
-              Não conectado neste piloto. Todas as conversas exibidas na Central de Atendimento são simuladas localmente, sem envio real de mensagens nem custos externos.
+              {googleUser?.email
+                ? `Conta Google ativa: ${googleUser.email}. `
+                : ''}
+              Gerencie conexões por perfil, webhooks da Meta, fila de aprovação humana e regras de resposta automática no painel de canais.
             </p>
           </div>
         </div>
-        <span className="text-xs font-semibold text-[#D97706] whitespace-nowrap shrink-0">
-          Desconectado (roadmap)
-        </span>
+        <button
+          type="button"
+          onClick={() => setActivePage('channels')}
+          className="inline-flex items-center gap-1.5 rounded-lg bg-[#0B192C] px-4 py-2 text-xs font-semibold text-white hover:bg-[#13253E] whitespace-nowrap shrink-0 cursor-pointer"
+        >
+          Abrir Canais & Automação
+        </button>
       </section>
 
       {/* Supabase Readiness */}
