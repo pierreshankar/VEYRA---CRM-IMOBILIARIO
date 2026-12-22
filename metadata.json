@@ -1,0 +1,6 @@
+{
+  "name": "Veyra — CRM Imobiliário com IA",
+  "description": "Copiloto comercial inteligente para corretores autônomos e pequenas imobiliárias brasileiras. Cada conversa, uma oportunidade.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
